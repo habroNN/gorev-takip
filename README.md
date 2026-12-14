@@ -1,32 +1,81 @@
-# React + TypeScript + Vite
+# Görev Takip – TODO App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web Geliştirme; Javascript Proje Yönergesi kapsamında hazırlanmış, **ReactJS** ile geliştirilmiş bir TODO (görev takip) uygulamasıdır. Veriler tarayıcının **LocalStorage** alanında saklanır, arayüz **Tailwind CSS** ile tasarlanmıştır.
 
-Currently, two official plugins are available:
+🔗 **Canlı Demo (Netlify):** _NETLIFY_LINKI_BURAYA_
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Ekran Görüntüleri
 
-## React Compiler
+![Ana sayfa](screenshots/ana-sayfa.jpg)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Güncelleme işlemi](screenshots/guncelleme.jpg)
 
-## Expanding the Oxlint configuration
+## Özellikler (CRUD)
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+| İşlem | Açıklama |
+|---|---|
+| **Ekle** | Üstteki kutuya görev yazıp **Ekle** butonuna (veya Enter'a) basarak yeni görev eklenir. |
+| **Listele** | Görevler liste halinde gösterilir; **Tümü / Aktif / Tamamlanan** filtreleri ile listelenebilir. |
+| **Güncelle** | **Güncelle** butonu ile görev başlığı düzenlenir; kutucuk ile görev tamamlandı olarak işaretlenir. |
+| **Sil** | **Sil** butonu ile onay alınarak görev silinir. |
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Tüm değişiklikler LocalStorage'a kaydedilir; sayfa yenilense de görevler kaybolmaz.
+
+## Kullanılan Teknolojiler
+
+- [ReactJS 19](https://react.dev/) + TypeScript
+- [Vite](https://vite.dev/) (kurulum ve derleme aracı)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- LocalStorage
+- Netlify (yayına alma)
+
+## Proje Klasör Yapısı
+
+```
+gorev-takip/
+├── public/
+├── screenshots/            # Proje ekran görüntüleri
+├── src/
+│   ├── Components/         # Tekrar kullanılabilir bileşenler
+│   │   ├── Header.tsx
+│   │   ├── TodoForm.tsx    # Ekle
+│   │   ├── TodoItem.tsx    # Güncelle / Sil
+│   │   └── TodoList.tsx    # Listele
+│   ├── Interfaces/         # TypeScript arayüzleri
+│   │   └── Todo.ts
+│   ├── Pages/              # Sayfalar
+│   │   └── TodoPage.tsx
+│   ├── Utils/
+│   │   └── storage.ts      # LocalStorage okuma / yazma
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── netlify.toml            # Netlify yayın ayarları
+├── index.html
+├── package.json
+└── vite.config.ts
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Kurulum ve Çalıştırma
+
+```bash
+git clone <bu-reponun-linki>
+cd gorev-takip
+npm install
+npm run dev
+```
+
+Tarayıcıda `http://localhost:5173` adresini açın.
+
+Yayın (production) derlemesi için:
+
+```bash
+npm run build
+```
+
+## Yayına Alma (Netlify)
+
+Repo Netlify'a bağlandığında `netlify.toml` dosyasındaki ayarlar otomatik kullanılır:
+
+- Build command: `npm run build`
+- Publish directory: `dist`

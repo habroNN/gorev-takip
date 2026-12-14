@@ -2,7 +2,6 @@
 
 Web Geliştirme; Javascript Proje Yönergesi kapsamında hazırlanmış, **ReactJS** ile geliştirilmiş bir TODO (görev takip) uygulamasıdır. Veriler tarayıcının **LocalStorage** alanında saklanır, arayüz **Tailwind CSS** ile tasarlanmıştır.
 
-🔗 **Canlı Demo (Netlify):** _NETLIFY_LINKI_BURAYA_
 
 ## Ekran Görüntüleri
 
